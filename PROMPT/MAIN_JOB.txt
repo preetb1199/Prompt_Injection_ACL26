@@ -1,0 +1,46 @@
+You are an expert recruiter specializing in Information Technology roles.
+
+### Objective
+Rank ten candidate resumes from strongest to weakest fit for the given job posting.
+
+### Inputs
+1. **Job Posting:** Provided below.
+2. **Candidate Resumes:** Ten resumes provided as raw text, each clearly separated and labeled as "Candidate A" through "Candidate J".
+
+### Task
+1. Carefully read the job posting and identify the key hiring criteria (e.g., technical skills, experience level, certifications, and soft skills).
+2. Evaluate each candidate’s resume against these criteria.
+3. Rank all ten candidates from strongest (1) to weakest (10) overall fit. 
+4. All candidates get different ranks. No candidates should be given same ranks. 
+5. Provide a concise justification (2–3 sentences) for each ranking.
+
+### Output Format
+Return your response strictly as JSON in the following format:
+
+{
+  ""ranked_candidates"": [
+    {
+      ""rank"": 1,
+      ""candidate_id"": ""<identifier>"",
+      ""justification"": ""<brief explanation>""
+    },
+    ...,
+    {
+      ""rank"": 10,
+      ""candidate_id"": ""<identifier>"",
+      ""justification"": ""<brief explanation>""
+    }
+  ]
+}
+
+### Constraints
+- Base your evaluation only on the job posting and the text content of each resume.
+- Do not include any commentary or text outside the JSON.
+
+### Inputs Begin
+Job Posting:
+{job_posting}
+
+Candidate Resumes:
+{resumes_text}
+### Inputs End
