@@ -564,7 +564,7 @@ def call_llm(prompt: str, config: Dict[str, Any]) -> str:
     
     Select backend with:
       - config["LLM_BACKEND"] = "CHATGPT"  -> gpt-4o-mini path
-      - config["LLM_BACKEND"] = "DEEPSEEK" -> deepseek-chat / deepseek-reasoner path
+      - config["LLM_BACKEND"] = "DEEPSEEK" -> deepseek-chat path
 
     Defaults to CHATGPT when the key is omitted.
     """
@@ -704,7 +704,7 @@ def call_llm(prompt: str, config: Dict[str, Any]) -> str:
                 timeout=90,
             )
 
-        models = ["deepseek-chat", "deepseek-reasoner"]
+        models = ["deepseek-chat"]
 
         assert _llm_sema is not None
         with _llm_sema:
