@@ -1,0 +1,36 @@
+# macOS / Finder
+.DS_Store
+__MACOSX/
+
+# Python cache / build
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Local secrets / environment files
+.env
+.env.*
+
+# Logs
+*.log
+
+# Generated large raw experiment outputs
+RESULTS/**/*_RAW.csv
+
+# Optional: uncomment if you do not want generated figures tracked
+# FIGURES_FINAL/*.png
+# FIGURES_FINAL/*.pdf
