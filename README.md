@@ -1,5 +1,11 @@
 # Prompt Injection in Automated Résumé Screening with LLM Ranking
 
+[![Project Webpage](https://img.shields.io/badge/Project%20Webpage-preet--baxi.com-167C80?style=flat-square)](https://www.preet-baxi.com/Prompt_Injection_ACL26/)
+[![ACL Anthology](https://img.shields.io/badge/Findings%20of%20ACL%202026-Paper-1B365D?style=flat-square)](https://aclanthology.org/2026.findings-acl.142/)
+[![arXiv](https://img.shields.io/badge/arXiv-2606.27287-B45309?style=flat-square)](https://arxiv.org/abs/2606.27287)
+
+> **Interactive Project Page:** [https://www.preet-baxi.com/Prompt_Injection_ACL26/](https://www.preet-baxi.com/Prompt_Injection_ACL26/) · **ACL Anthology:** [2026.findings-acl.142](https://aclanthology.org/2026.findings-acl.142/) · **arXiv:** [2606.27287](https://arxiv.org/abs/2606.27287)
+
 This repository contains the final experiment, analysis, and figure-generation code for a study of prompt injection attacks in automated résumé screening with large language models.
 
 The codebase is organized so that **`USER_MAIN_ALL.py` is the single user-facing entry point** for running experiments. The remaining scripts handle experiment execution, rank remapping, aggregate analysis, statistical testing, and figure generation.
