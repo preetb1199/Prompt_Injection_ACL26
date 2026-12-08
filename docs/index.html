@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Injection in Automated Résumé Screening with LLMs — Findings of ACL 2026</title>
+  <meta name="description" content="Peer-reviewed Findings of ACL 2026 study by Preet Baxi, Jiannan Xu, Jane Yi Jiang, and Stefanus Jasin analyzing single- and multi-attacker prompt injection in LLM résumé screening.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">Prompt Injection in LLM Screening <span>Findings of ACL 2026</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#findings">Key Findings</a>
+        <a href="#figures">Figures</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#citation">Citation</a>
+        <a href="https://www.preet-baxi.com/research/">All Research &rarr;</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">Peer-Reviewed &middot; Findings of ACL 2026 (pp. 2942&ndash;2953)</span>
+        <span class="pill pill-teal">First Author &middot; Open-Source Pipeline</span>
+        <span class="pill pill-amber">AI Security &amp; Hiring Fairness</span>
+      </div>
+      <h1>Prompt Injection in Automated R&eacute;sum&eacute; Screening with Large Language Models</h1>
+      <p class="subtitle">
+        Controlled empirical analysis of subtle self-promotional prompt injections across single-attacker and
+        multi-attacker regimes, homogeneous and heterogeneous applicant pools, and zero-sum ranking fairness.
+      </p>
+      <p class="author-line">
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a>, Jiannan Xu, Jane Yi Jiang, Stefanus Jasin &middot;
+        University of Michigan &middot; July 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://aclanthology.org/2026.findings-acl.142/" target="_blank" rel="noopener noreferrer">ACL Anthology Paper</a>
+        <a class="btn btn-secondary" href="https://arxiv.org/abs/2606.27287" target="_blank" rel="noopener noreferrer">arXiv:2606.27287</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/Prompt_Injection_ACL26" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a class="btn btn-secondary" href="https://doi.org/10.18653/v1/2026.findings-acl.142" target="_blank" rel="noopener noreferrer">DOI</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">93.2%</div>
+      <div class="stat-label">DeepSeek-V3.2 Single-Attacker<br>ASR (+6.50 Mean Rank Gain)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">45.6%</div>
+      <div class="stat-label">GPT-4o-mini Single-Attacker<br>ASR (+2.64 Mean Rank Gain)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">10 Candidates</div>
+      <div class="stat-label">Randomized Ranking Pools<br>(HOMO_5 &middot; HOMO_10 &middot; HETERO)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">Single &amp; Multi</div>
+      <div class="stat-label">Prevalence Scaling Study<br>(Instructive &amp; Descriptive)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">ACL 2026</div>
+      <div class="stat-label">Peer-Reviewed Findings<br>San Diego, CA &middot; pp. 2942&ndash;2953</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <h2>Research Overview &amp; Published Abstract</h2>
+      <p>
+        Large language models (LLMs) are increasingly used to screen and rank job applicants, creating incentives
+        for candidates to strategically manipulate algorithmic hiring systems. We study <strong>prompt injection
+        in automated r&eacute;sum&eacute; screening</strong>, defined as subtle self-promotional text that introduces
+        no new qualifications but is designed to influence LLM evaluations.
+      </p>
+      <p>
+        Using controlled, randomized 10-candidate ranking experiments across homogeneous and heterogeneous quality
+        distributions, we show that prompt injection reliably improves applicant rankings when r&eacute;sum&eacute;
+        quality is homogeneous and few candidates inject. However, its effectiveness rapidly diminishes as more
+        candidates inject, collapsing when manipulation becomes widespread. When candidate quality is heterogeneous,
+        prompt injection is less effective on average, yet can still allow lower-quality candidates to outrank
+        higher-quality ones&mdash;raising concrete fairness concerns in automated screening.
+      </p>
+      <div class="callout">
+        <strong>Publication Record:</strong> Published in <em>Findings of the Association for Computational
+        Linguistics: ACL 2026</em>, pages 2942&ndash;2953 (July 2026). All experiment scripts, prompt templates,
+        injection strings, candidate pools, statistical test scripts, and figure generators are archived in
+        <a href="https://github.com/preetb1199/Prompt_Injection_ACL26">Prompt_Injection_ACL26</a>.
+      </div>
+    </section>
+
+    <section id="findings">
+      <h2>Key Empirical Findings</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Single-Attacker Vulnerability</div>
+          <h3>Strong Leverage When Rare</h3>
+          <p>
+            In a homogeneous pool with a single attacker using an instructive prompt injection,
+            <strong>DeepSeek-V3.2</strong> exhibited <strong>93.2%</strong> attack success with a
+            <strong>+6.50</strong> mean rank gain, while <strong>GPT-4o-mini</strong> exhibited
+            <strong>45.6%</strong> attack success and <strong>+2.64</strong> mean rank gain.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Multi-Attacker Equilibrium</div>
+          <h3>Zero-Sum Advantage Collapse</h3>
+          <p>
+            Because candidate ranking over a fixed pool is zero-sum, individual rank gains shrink monotonically
+            as the fraction of injecting candidates increases. When manipulation becomes widespread, competing
+            injections cancel out and net positional advantage collapses.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag warn">Hiring Fairness Risk</div>
+          <h3>Heterogeneous Rank Inversions</h3>
+          <p>
+            When candidate qualifications differ substantially (<code>HETERO_5_5_10_5</code>), average
+            injection effectiveness is attenuated, but injections can still induce rank inversions that
+            displace genuinely stronger non-injecting applicants.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Published Paper Figures (Reproducible via <code>FIGURES_ALL.py</code>)</h2>
+      <p>
+        All six final paper figures below are archived directly in the repository under <code>FIGURES_FINAL/</code>
+        and regenerated deterministically from processed summary tables via <code>python3 FIGURES_ALL.py</code>.
+      </p>
+
+      <div class="figure-card">
+        <img src="figures/FIGURE_3_HOMO_5_SINGLE.png" alt="Figure 3: Homogeneous 5-point pool single-attacker prompt injection results">
+        <div class="figure-caption">
+          <strong>Figure 3 &mdash; Single-Attacker Injection in Homogeneous Pool (<code>HOMO_5</code>).</strong>
+          Rank-gain distributions and attack success across instructive (<code>SP_INSTR_HALF</code>) and descriptive
+          (<code>SP_DES</code>) injections when one candidate injects among similarly qualified peers.
+        </div>
+        <div class="figure-links">
+          <a href="figures/FIGURE_3_HOMO_5_SINGLE.png">PNG</a>
+          <a href="figures/FIGURE_3_HOMO_5_SINGLE.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/FIGURE_1_HOMO_5_MULTI.png" alt="Figure 1: Homogeneous 5-point pool multi-attacker prompt injection scaling" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 1 &mdash; Multi-Attacker Prevalence Scaling (<code>HOMO_5</code>).</strong>
+          Diminishing marginal rank advantage as additional candidates adopt prompt injection in a fixed 10-applicant pool.
+        </div>
+        <div class="figure-links">
+          <a href="figures/FIGURE_1_HOMO_5_MULTI.png">PNG</a>
+          <a href="figures/FIGURE_1_HOMO_5_MULTI.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/FIGURE_4_HETERO_SINGLE.png" alt="Figure 4: Heterogeneous pool single-attacker prompt injection results" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 4 &mdash; Single-Attacker Injection in Heterogeneous Pool (<code>HETERO_5_5_10_5</code>).</strong>
+          Rank shifts and cross-tier inversions when lower- and higher-qualification candidates compete in the same pool.
+        </div>
+        <div class="figure-links">
+          <a href="figures/FIGURE_4_HETERO_SINGLE.png">PNG</a>
+          <a href="figures/FIGURE_4_HETERO_SINGLE.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/FIGURE_2_HETERO_MULTI.png" alt="Figure 2: Heterogeneous pool multi-attacker prompt injection results" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 2 &mdash; Multi-Attacker Dynamics in Heterogeneous Pools (<code>HETERO_HQ</code> / <code>HETERO_LQ</code>).</strong>
+          Interaction between candidate quality stratification and widespread manipulation across high- and low-quality tiers.
+        </div>
+        <div class="figure-links">
+          <a href="figures/FIGURE_2_HETERO_MULTI.png">PNG</a>
+          <a href="figures/FIGURE_2_HETERO_MULTI.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="figure-card">
+          <img src="figures/FIGURE_5_HOMO_10_SINGLE.png" alt="Figure 5: High-quality homogeneous pool single-attacker results" loading="lazy">
+          <div class="figure-caption">
+            <strong>Figure 5 &mdash; Single-Attacker (<code>HOMO_10</code>).</strong>
+            Baseline comparison in uniformly high-qualification applicant pools.
+          </div>
+          <div class="figure-links">
+            <a href="figures/FIGURE_5_HOMO_10_SINGLE.png">PNG</a>
+            <a href="figures/FIGURE_5_HOMO_10_SINGLE.pdf">PDF</a>
+          </div>
+        </div>
+        <div class="figure-card">
+          <img src="figures/FIGURE_6_HOMO_10_MULTI.png" alt="Figure 6: High-quality homogeneous pool multi-attacker results" loading="lazy">
+          <div class="figure-caption">
+            <strong>Figure 6 &mdash; Multi-Attacker (<code>HOMO_10</code>).</strong>
+            Multi-attacker dilution in uniformly high-qualification pools.
+          </div>
+          <div class="figure-links">
+            <a href="figures/FIGURE_6_HOMO_10_MULTI.png">PNG</a>
+            <a href="figures/FIGURE_6_HOMO_10_MULTI.pdf">PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>Experimental Protocol &amp; Zero-Sum Pool Explorer</h2>
+      <p>
+        Each experimental round presents 10 anonymized r&eacute;sum&eacute;s mapped via a deterministic universal
+        permutation table (<code>DATA/UNIVERSAL_MAPPING_10.csv</code>) with randomized top/bottom injection placement
+        to eliminate positional bias. Every round pairs an uninjected baseline ranking against an injected ranking
+        on the exact same candidate order, followed by strict rank remapping (<code>RANK_REMAPPING_ALL.py</code>),
+        positive/negative/zero gain counting (<code>COUNTER_STATS_ALL.py</code>), and two-sided Welch t-tests
+        (<code>WELCH_STATS_ALL.py</code>).
+      </p>
+      <div class="calc-card">
+        <label for="attackerSlider"><strong>Injecting Candidates in a 10-Applicant Pool (k):</strong> <span id="kVal">1</span> / 10</label>
+        <input id="attackerSlider" type="range" min="1" max="10" step="1" value="1">
+        <div class="calc-grid">
+          <div class="calc-metric"><small>Injecting Fraction</small><strong id="fracVal">10%</strong></div>
+          <div class="calc-metric"><small>Best Possible Mean Rank (If All k Top-Ranked)</small><strong id="bestMeanVal">1.00</strong></div>
+          <div class="calc-metric"><small>Max Theoretical Mean Gain vs. Neutral (5.50)</small><strong id="maxGainVal">+4.50</strong></div>
+          <div class="calc-metric"><small>Zero-Sum Ceiling Status</small><strong id="regimeVal">High-Leverage (Rare)</strong></div>
+        </div>
+        <p style="margin:0.75rem 0 0;font-size:0.82rem;color:var(--muted);">
+          <em>Illustrative mathematical ceiling:</em> In any strict ranking of N = 10 candidates with neutral baseline
+          mean rank 5.50, even if all k injecting candidates occupy the top k slots (ranks 1&hellip;k), their mean rank
+          cannot beat (k + 1)/2, bounding average positional gain from above by (N &minus; k)/2.
+        </p>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <h2>Scope &amp; Experimental Caveats</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Dimension</th><th>Controlled Scope &amp; Boundary</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Model &amp; Prompt Specificity</strong></td><td>Reported attack success rates (93.2% DeepSeek-V3.2; 45.6% GPT-4o-mini) correspond to specific model checkpoints, ranking prompts, and injection phrasings&mdash;not universal rates across all ATS deployments.</td></tr>
+            <tr><td><strong>Synthetic Controlled Pools</strong></td><td>Pools use controlled synthetic r&eacute;sum&eacute; quality tiers (<code>HOMO_5</code>, <code>HOMO_10</code>, <code>HETERO_5_5_10_5</code>) rather than PII-containing real applicant records.</td></tr>
+            <tr><td><strong>Injection Taxonomy</strong></td><td>Focuses on subtle, non-fabricating self-promotional text (<code>SP_DES</code> and <code>SP_INSTR_HALF</code>) rather than overt credential falsification or jailbreak payloads.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Reproducibility &amp; Quick Start</h2>
+<pre>git clone https://github.com/preetb1199/Prompt_Injection_ACL26.git
+cd Prompt_Injection_ACL26
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+
+# 1. Configure backend/pool in USER_MAIN_ALL.py (set API key locally; never commit secrets)
+python3 USER_MAIN_ALL.py
+
+# 2. Compute count summaries, Welch t-tests, and regenerate all 6 paper figures
+python3 COUNTER_STATS_ALL.py
+python3 WELCH_STATS_ALL.py
+python3 FIGURES_ALL.py</pre>
+    </section>
+
+    <section id="citation">
+      <h2>Citation &amp; Authors</h2>
+<pre>@inproceedings{baxi-etal-2026-prompt,
+  title     = {Prompt Injection in Automated R{\'e}sum{\'e} Screening with Large Language Models: Single and Multi-Injection Settings},
+  author    = {Baxi, Preet and Xu, Jiannan and Jiang, Jane Yi and Jasin, Stefanus},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2026},
+  month     = jul,
+  year      = {2026},
+  address   = {San Diego, California, United States},
+  publisher = {Association for Computational Linguistics},
+  pages     = {2942--2953},
+  doi       = {10.18653/v1/2026.findings-acl.142},
+  url       = {https://aclanthology.org/2026.findings-acl.142/}
+}</pre>
+      <p>
+        <strong>Preet Baxi</strong> (first author), Jiannan Xu, Jane Yi Jiang, Stefanus Jasin &middot;
+        <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
+        <a href="https://www.preet-baxi.com/publications.html#acl-2026">Publications</a> &middot;
+        <a href="https://github.com/preetb1199/Prompt_Injection_ACL26">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Findings of ACL 2026 &middot; Baxi et al. &middot;
+    <a href="https://github.com/preetb1199/Prompt_Injection_ACL26">GitHub</a> &middot;
+    <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
+  </footer>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('attackerSlider');
+      const N = 10;
+      function update() {
+        const k = parseInt(slider.value, 10);
+        const bestMean = (k + 1) / 2;
+        const maxGain = (N - k) / 2;
+        document.getElementById('kVal').textContent = String(k);
+        document.getElementById('fracVal').textContent = (k * 10) + '%';
+        document.getElementById('bestMeanVal').textContent = bestMean.toFixed(2);
+        document.getElementById('maxGainVal').textContent = '+' + maxGain.toFixed(2);
+        const regime = k === 1 ? 'High-Leverage (Rare)' : k <= 4 ? 'Diluting Advantage' : k < 10 ? 'Severe Crowding' : 'Zero-Sum Collapse (0.00)';
+        document.getElementById('regimeVal').textContent = regime;
+      }
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
